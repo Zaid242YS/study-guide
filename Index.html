@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student of Knowledge - User's Manual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .bismillah {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: 'Times New Roman', serif;
+            color: #ffd700;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .developer {
+            font-size: 14px;
+            margin-top: 15px;
+            opacity: 0.8;
+            font-style: italic;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #2c5364;
+            font-size: 26px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2c5364;
+        }
+        
+        .section h3 {
+            color: #0f2027;
+            font-size: 20px;
+            margin: 25px 0 15px 0;
+        }
+        
+        .section h4 {
+            color: #2c5364;
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+            color: #495057;
+        }
+        
+        .intro-box {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #00838f;
+            margin-bottom: 30px;
+        }
+        
+        .intro-box h3 {
+            color: #00838f;
+            margin-top: 0;
+        }
+        
+        .info-box {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        
+        .info-box strong {
+            color: #856404;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            margin: 20px 0;
+        }
+        
+        .success-box strong {
+            color: #155724;
+        }
+        
+        .warning-box {
+            background: #f8d7da;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            margin: 20px 0;
+        }
+        
+        .warning-box strong {
+            color: #721c24;
+        }
+        
+        .feature-card {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .feature-card h4 {
+            color: #2c5364;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            color: #495057;
+        }
+        
+        .step-number {
+            background: #2c5364;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .tip-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+            margin: 15px 0;
+        }
+        
+        .tip-box strong {
+            color: #0066cc;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th {
+            background: #2c5364;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border: 1px solid #dee2e6;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .scholar-quote {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-style: italic;
+            margin: 20px 0;
+            border-left: 4px solid #6c757d;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .toc h3 {
+            color: #2c5364;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .toc a {
+            color: #2c5364;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .toc a:hover {
+            color: #0f2027;
+            text-decoration: underline;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <h1>User's Manual</h1>
+            <p>Student of Knowledge - Foundation Curriculum</p>
+            <p>Your Complete Guide to the 2-Year Journey</p>
+            <div class="developer">Developed and Compiled by Zaid Adib Ansari<br>The Balanced Middle Path Academy, LLC</div>
+        </div>
+        
+        <div class="content">
+            <!-- Introduction -->
+            <div class="intro-box">
+                <h3>Welcome to Your Journey of Knowledge</h3>
+                <p>As-salamu alaykum and welcome! You have taken the first step on a blessed journey to become a Student of Knowledge. This manual will guide you through every aspect of using the curriculum tool effectively. May Allah bless your efforts and make this path easy for you.</p>
+            </div>
+            
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h3>📋 Table of Contents</h3>
+                <ul>
+                    <li><a href="#section1">1. Understanding the Curriculum</a></li>
+                    <li><a href="#section2">2. Getting Started</a></li>
+                    <li><a href="#section3">3. Using the Tool</a></li>
+                    <li><a href="#section4">4. Study Guidelines</a></li>
+                    <li><a href="#section5">5. Resource Recommendations</a></li>
+                    <li><a href="#section6">6. Progress Tracking</a></li>
+                    <li><a href="#section7">7. Troubleshooting & FAQ</a></li>
+                    <li><a href="#section8">8. Tips for Success</a></li>
+                </ul>
+            </div>
+            
+            <!-- Section 1: Understanding the Curriculum -->
+            <div class="section" id="section1">
+                <h2>1. Understanding the Curriculum</h2>
+                
+                <h3>What is This Program?</h3>
+                <p>The Student of Knowledge Foundation Curriculum is a comprehensive 2-year program designed specifically for Muslims in the West who desire to begin their journey of seeking Islamic knowledge according to the methodology of Ahlus Sunnah wal Jama'ah.</p>
+                
+                <div class="feature-card">
+                    <h4>📊 Program Overview</h4>
+                    <table>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Details</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Duration</strong></td>
+                            <td>104 weeks (2 years)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time Commitment</strong></td>
+                            <td>10 hours per week</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Three Core Tracks</strong></td>
+                            <td>Adab (3 hrs), Quran (4 hrs), Arabic (3 hrs)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Methodology</strong></td>
+                            <td>Ahlus Sunnah wal Jama'ah</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scholarly Basis</strong></td>
+                            <td>Salaf & Contemporary Scholars</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <h3>Why These Three Foundations?</h3>
+                
+                <div class="feature-card">
+                    <h4>🎯 Adab (Islamic Manners) - 3 Hours/Week</h4>
+                    <p><strong>Purpose:</strong> Knowledge without character is dangerous. Before diving into the sciences of Islam, you must purify your intention and develop the character of a true student.</p>
+                    <p><strong>What You'll Learn:</strong> Sincerity, humility, respect for teachers, proper etiquette with knowledge, character development, and implementation of Islamic values in daily life.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>📖 Quran (Recitation & Understanding) - 4 Hours/Week</h4>
+                    <p><strong>Purpose:</strong> The Quran is the speech of Allah and the foundation of all Islamic knowledge. Every scholar from the Salaf began here.</p>
+                    <p><strong>What You'll Learn:</strong> Proper recitation with Tajweed, memorization techniques, basic Tafsir, understanding themes, and implementing Quranic guidance in your life.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🔤 Arabic Language - 3 Hours/Week</h4>
+                    <p><strong>Purpose:</strong> Arabic is the key that unlocks authentic Islamic knowledge. Without it, you remain dependent on translations and secondary sources.</p>
+                    <p><strong>What You'll Learn:</strong> Reading Arabic fluently, understanding grammar (Nahw) and morphology (Sarf), building vocabulary, and reading classical Islamic texts independently.</p>
+                </div>
+                
+                <div class="scholar-quote">
+                    "Whoever seeks knowledge without adab is like one who climbs a tree without roots—he will eventually fall." - Wisdom from the Salaf
+                </div>
+                
+                <h3>Scholarly Foundation</h3>
+                <p>This curriculum is grounded in the methodology and teachings of:</p>
+                
+                <div class="info-box">
+                    <strong>Classical Scholars (The Salaf):</strong>
+                    <ul>
+                        <li>The Companions (Sahaba) and their followers</li>
+                        <li>The four Imams and early scholars</li>
+                        <li>Imam al-Nawawi, Ibn Rajab, Ibn al-Qayyim, Ibn Taymiyyah</li>
+                        <li>Other authentic scholars of Ahlus Sunnah</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <strong>Contemporary Scholars:</strong>
+                    <ul>
+                        <li>Sheikh Muhammad ibn Salih al-Uthaymeen (rahimahullah)</li>
+                        <li>Sheikh Abdul-Aziz ibn Baz (rahimahullah)</li>
+                        <li>Sheikh Muhammad Nasir al-Din al-Albani (rahimahullah)</li>
+                        <li>Sheikh Salih al-Fawzan (hafidhahullah)</li>
+                        <li>Sheikh Muqbil ibn Hadi al-Wadi'i (rahimahullah)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Section 2: Getting Started -->
+            <div class="section" id="section2">
+                <h2>2. Getting Started</h2>
+                
+                <h3>Before You Begin</h3>
+                
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Purify Your Intention</h4>
+                        <p>Make a sincere intention to seek knowledge for the sake of Allah alone. This is the most critical step. Knowledge sought for worldly gain or recognition will not benefit you in the Hereafter.</p>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Make Dua</h4>
+                        <p>Ask Allah to grant you beneficial knowledge, understanding, and the ability to implement what you learn. The Prophet ﷺ regularly made dua: "O Allah, benefit me with what You have taught me, teach me what will benefit me, and increase me in knowledge."</p>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Assess Your Schedule</h4>
+                        <p>This program requires 10 hours per week consistently for 2 years. Be realistic about your commitments. It's better to delay starting than to begin and abandon the journey.</p>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Gather Resources</h4>
+                        <p>You'll need basic materials: a Quran with translation, notebooks, access to recommended books (many are available free online), and a quiet study space.</p>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Find a Study Partner (Recommended)</h4>
+                        <p>Having someone to study with increases commitment and allows for mutual encouragement. The Prophet ﷺ said that seeking knowledge in a group brings special blessings.</p>
+                    </div>
+                </div>
+                
+                <h3>System Requirements</h3>
+                <div class="feature-card">
+                    <h4>💻 Technical Requirements</h4>
+                    <ul>
+                        <li><strong>Browser:</strong> Any modern web browser (Chrome, Firefox, Safari, Edge)</li>
+                        <li><strong>Internet:</strong> Required only for initial access; tool works offline afterward</li>
+                        <li><strong>Device:</strong> Computer, tablet, or smartphone</li>
+                        <li><strong>Storage:</strong> Your progress is saved in your browser automatically</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <strong>⚠️ Important Note:</strong> Your progress is saved in your browser's local storage. If you clear your browser data or use a different device, your progress will be reset. Consider taking screenshots of your progress regularly or maintaining a separate journal.
+                </div>
+            </div>
+            
+            <!-- Section 3: Using the Tool -->
+            <div class="section" id="section3">
+                <h2>3. Using the Tool</h2>
+                
+                <h3>Navigation Overview</h3>
+                <p>The curriculum tool has five main tabs, each serving a specific purpose:</p>
+                
+                <div class="feature-card">
+                    <h4>📱 Tab 1: Overview</h4>
+                    <p>This is your starting point. It explains the philosophy behind the curriculum, the importance of each track, and what you'll achieve by the end of the program.</p>
+                    <p><strong>Use this tab to:</strong> Understand the "why" behind the program, review the overall structure, and remind yourself of your goals.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🎯 Tab 2: Adab Track</h4>
+                    <p>Contains the complete 2-year curriculum for Islamic manners and character development, broken down week by week.</p>
+                    <p><strong>Use this tab to:</strong> Review your weekly adab lessons, access recommended resources, and understand what character traits to develop each week.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>📖 Tab 3: Quran Track</h4>
+                    <p>Contains the complete 2-year curriculum for Quranic studies, including Tajweed, memorization goals, and understanding.</p>
+                    <p><strong>Use this tab to:</strong> Follow your Quran memorization schedule, learn Tajweed rules progressively, and understand what you're memorizing.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🔤 Tab 4: Arabic Track</h4>
+                    <p>Contains the complete 2-year curriculum for Arabic language mastery, from alphabet to reading classical texts.</p>
+                    <p><strong>Use this tab to:</strong> Follow your Arabic learning progression, understand grammar and morphology concepts, and build toward independent reading.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>📊 Tab 5: Progress Tracker</h4>
+                    <p>Your personal dashboard showing completion statistics, checkboxes for each learning module, and overall progress metrics.</p>
+                    <p><strong>Use this tab to:</strong> Mark completed weeks, visualize your progress, stay motivated, and identify what's remaining.</p>
+                </div>
+                
+                <h3>How to Use Each Tab</h3>
+                
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Click the Tab</h4>
+                        <p>Simply click on any tab name at the top of the screen. The active tab will be highlighted.</p>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Scroll Through Content</h4>
+                        <p>Each tab contains organized information. Scroll down to see different sections, weeks, and semesters.</p>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Read Resources</h4>
+                        <p>Yellow boxes contain recommended resources. These are the books, lectures, or materials you should use for each topic.</p>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Mark Progress</h4>
+                        <p>In the Progress Tracker tab, check the box next to each week/section as you complete it. Your progress saves automatically.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 4: Study Guidelines -->
+            <div class="section" id="section4">
+                <h2>4. Study Guidelines</h2>
+                
+                <h3>Weekly Study Schedule</h3>
+                <p>Here's a recommended breakdown of your 10 hours per week:</p>
+                
+                <table>
+                    <tr>
+                        <th>Track</th>
+                        <th>Hours/Week</th>
+                        <th>Suggested Daily Time</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Adab</strong></td>
+                        <td>3 hours</td>
+                        <td>25-30 minutes daily</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quran</strong></td>
+                        <td>4 hours</td>
+                        <td>35-45 minutes daily</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arabic</strong></td>
+                        <td>3 hours</td>
+                        <td>25-30 minutes daily</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Review Day</strong></td>
+                        <td>-</td>
+                        <td>Friday/Weekend: 2-3 hours review</td>
+                    </tr>
+                </table>
+                
+                <div class="tip-box">
+                    <strong>💡 Pro Tip:</strong> Consistency beats intensity. It's better to study 30 minutes every day than 3.5 hours once a week. Daily practice keeps the knowledge fresh and builds habits.
+                </div>
+                
+                <h3>How to Study Each Track</h3>
+                
+                <h4>Adab Track Study Method</h4>
+                <ol>
+                    <li><strong>Read:</strong> Read the assigned text or chapter (15 minutes)</li>
+                    <li><strong>Reflect:</strong> Contemplate how it applies to your life (5 minutes)</li>
+                    <li><strong>Implement:</strong> Choose one specific action to practice that day (5 minutes planning)</li>
+                    <li><strong>Review:</strong> Before sleep, assess if you implemented what you learned (5 minutes)</li>
+                </ol>
+                
+                <h4>Quran Track Study Method</h4>
+                <ol>
+                    <li><strong>Recitation Practice:</strong> Practice Tajweed rules with a teacher or quality audio (20 minutes)</li>
+                    <li><strong>Memorization:</strong> Memorize new verses using repetition method (15 minutes)</li>
+                    <li><strong>Review:</strong> Review previously memorized portions (15 minutes)</li>
+                    <li><strong>Understanding:</strong> Read the Tafsir of what you memorized (10 minutes)</li>
+                </ol>
+                
+                <div class="success-box">
+                    <strong>✅ Memorization Tip:</strong> Use the "10-20-10" method: Read the verse 10 times while looking, recite it 20 times from memory, then read it 10 more times while looking. This technique is proven effective by scholars.
+                </div>
+                
+                <h4>Arabic Track Study Method</h4>
+                <ol>
+                    <li><strong>New Material:</strong> Learn new grammar rules or vocabulary (15 minutes)</li>
+                    <li><strong>Practice:</strong> Do written exercises or parsing (10 minutes)</li>
+                    <li><strong>Application:</strong> Find examples in Quran or Hadith (10 minutes)</li>
+                    <li><strong>Review:</strong> Review previous lessons twice per week (15 minutes each session)</li>
+                </ol>
+                
+                <h3>The Weekly Rhythm</h3>
+                
+                <div class="feature-card">
+                    <h4>📅 Suggested Weekly Pattern</h4>
+                    <ul>
+                        <li><strong>Sunday-Thursday:</strong> Daily study sessions (1.5 hours each day)</li>
+                        <li><strong>Friday:</strong> Masjid, family time, light review only</li>
+                        <li><strong>Saturday:</strong> Intensive review and catch-up session (2-3 hours)</li>
+                    </ul>
+                    <p><em>Adjust this pattern to fit your personal schedule, but maintain consistency.</em></p>
+                </div>
+                
+                <h3>Study Environment</h3>
+                <div class="info-box">
+                    <strong>Creating the Ideal Study Space:</strong>
+                    <ul>
+                        <li>Quiet location with minimal distractions</li>
+                        <li>Good lighting to prevent eye strain</li>
+                        <li>Comfortable but not too relaxing (avoid studying in bed)</li>
+                        <li>All materials within reach</li>
+                        <li>Phone on silent or in another room</li>
+                        <li>Begin each session with "Bismillah" and dua for knowledge</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Section 5: Resource Recommendations -->
+            <div class="section" id="section5">
+                <h2>5. Resource Recommendations</h2>
+                
+                <h3>Essential Resources</h3>
+                <p>Each week in the curriculum recommends specific resources. Here's a general guide to obtaining them:</p>
+                
+                <h4>For Adab Studies</h4>
+                <div class="feature-card">
+                    <strong>Primary Texts:</strong>
+                    <ul>
+                        <li>"Riyadh as-Saliheen" by Imam al-Nawawi (with Sheikh Ibn Uthaymeen's commentary)</li>
+                        <li>"The Book of Knowledge" from Sahih al-Bukhari</li>
+                        <li>"Kitab at-Tawheed" with Sheikh Ibn Uthaymeen's explanation</li>
+                        <li>Writings and lectures from our five contemporary scholars</li>
+                    </ul>
+                    <p><strong>Where to Find:</strong> Most available free at kalamullah.com, islamhouse.com, or purchase from authentic Islamic bookstores</p>
+                </div>
+                
+                <h4>For Quran Studies</h4>
+                <div class="feature-card">
+                    <strong>Primary Resources:</strong>
+                    <ul>
+                        <li>A physical Mushaf (Quran) - Madinah or Warsh script</li>
+                        <li>Tajweed textbook (any standard Tajweed book approved by scholars)</li>
+                        <li>"Tafsir Ibn Kathir" (abridged English version initially)</li>
+                        <li>Audio recitation: Sheikh al-Husary, Sheikh Minshawi for memorization</li>
+                        <li>Online: Quran.com or similar for listening and review</li>
+                    </ul>
+                </div>
+                
+                <h4>For Arabic Studies</h4>
+                <div class="feature-card">
+                    <strong>Primary Texts:</strong>
+                    <ul>
+                        <li>"Gateway to Arabic" series OR "Madinah Arabic Books" by Dr. V. Abdur Rahim</li>
+                        <li>"Al-Ajrumiyyah" (with explanation)</li>
+                        <li>"Arabic-English Dictionary" (Hans Wehr recommended for advanced students)</li>
+                        <li>Basic Sarf textbook: "Binaa al-Af'al" or similar</li>
+                        <li>Online: ArabicPod101, Bayyinah TV (paid but excellent)</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Budget Tip:</strong> Many of these resources are available free online as PDFs or on Islamic websites. Check kalamullah.com, islamhouse.com, and other reputable Islamic educational sites first before purchasing.
+                </div>
+                
+                <h3>Finding a Teacher</h3>
+                <p>While this curriculum can be self-directed, having a teacher tremendously accelerates learning, especially for Tajweed and Arabic pronunciation.</p>
+                
+                <div class="success-box">
+                    <strong>✅ Where to Find Teachers:</strong>
+                    <ul>
+                        <li><strong>Local Masjid:</strong> Ask if they offer classes or can recommend teachers</li>
+                        <li><strong>Online Platforms:</strong> Websites like bayyinah.tv, Qamar Institute, Arabic Online</li>
+                        <li><strong>One-on-One:</strong> Websites like italki.com, Preply for private Arabic tutors</li>
+                        <li><strong>Community:</strong> Local Muslim community might have study circles</li>
+                    </ul>
+                </div>
+                
+                <h3>Free Online Resources</h3>
+                <table>
+                    <tr>
+                        <th>Resource</th>
+                        <th>Best For</th>
+                        <th>Website</th>
+                    </tr>
+                    <tr>
+                        <td>Kalamullah</td>
+                        <td>Books, lectures, audio</td>
+                        <td>kalamullah.com</t
